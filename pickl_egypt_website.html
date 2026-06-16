@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pickl Egypt — Cairo's Court</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1B4332;--gm:#2D6A4F;--gl:#40916C;--gx:#D8F3DC;
+  --au:#B7791F;--alt:#F6AD55;--ax:#FEFCE8;
+  --cr:#F8F5EF;--ow:#FAFAF8;--ink:#1A1A14;--mu:#5C5C52;
+  --bd:rgba(27,67,50,0.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--ow);line-height:1.65;font-size:16px;overflow-x:hidden}
+
+nav{position:sticky;top:0;z-index:100;background:var(--g);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px}
+.nl{font-family:'DM Serif Display',Georgia,serif;font-size:22px;color:#fff;text-decoration:none;letter-spacing:-.5px}
+.nl em{color:var(--alt);font-style:normal}
+.nlinks{display:flex;gap:28px;list-style:none}
+.nlinks a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px;transition:color .2s}
+.nlinks a:hover{color:#fff}
+.ncta{background:var(--au);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}
+.ncta:hover{background:var(--alt)}
+
+.hero{background:var(--g);min-height:92vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 48px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 60px,rgba(255,255,255,.02) 60px,rgba(255,255,255,.02) 61px);pointer-events:none}
+.htxt{position:relative;z-index:2}
+.heyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--alt);font-size:12px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:28px}
+.heyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--alt)}
+.hero h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(40px,5vw,64px);font-weight:400;color:#fff;line-height:1.1;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 em{color:var(--alt);font-style:italic}
+.hsub{color:rgba(255,255,255,.75);font-size:17px;max-width:440px;margin-bottom:40px;line-height:1.7}
+.hacts{display:flex;gap:12px;flex-wrap:wrap}
+.bp{background:var(--au);color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .1s}
+.bp:hover{background:var(--alt);transform:translateY(-1px)}
+.bg{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:14px 28px;border-radius:8px;font-size:15px;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.bg:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hvis{position:relative;z-index:2;display:flex;justify-content:center;align-items:center}
+.crt{width:340px;height:460px;border:3px solid rgba(255,255,255,.2);border-radius:12px;position:relative;overflow:hidden;background:#1D6340}
+.crt::before{content:'';position:absolute;inset:20px;border:2px solid rgba(255,255,255,.6);border-radius:4px}
+.cnet{position:absolute;left:20px;right:20px;top:50%;height:3px;background:rgba(255,255,255,.9);transform:translateY(-50%)}
+.ckt{position:absolute;left:20px;right:20px;top:20px;height:85px;border-bottom:2px solid rgba(255,255,255,.5);background:#1A5C38}
+.ckb{position:absolute;left:20px;right:20px;bottom:20px;height:85px;border-top:2px solid rgba(255,255,255,.5);background:#1A5C38}
+.ccl{position:absolute;left:50%;top:20px;bottom:20px;width:2px;background:rgba(255,255,255,.4);transform:translateX(-50%)}
+.clbl{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:rgba(255,255,255,.9);font-family:'DM Serif Display',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.cbf{position:absolute;top:-14px;right:-14px;background:var(--au);color:#fff;font-size:11px;font-weight:500;padding:7px 13px;border-radius:20px;white-space:nowrap}
+
+.sstrip{background:var(--cr);border-bottom:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr)}
+.si{padding:32px 24px;border-right:1px solid var(--bd);text-align:center}
+.si:last-child{border-right:none}
+.sn{font-family:'DM Serif Display',serif;font-size:36px;color:var(--g);line-height:1;margin-bottom:6px}
+.sl{font-size:13px;color:var(--mu)}
+
+section{padding:96px 48px}
+.sey{font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--gl);margin-bottom:12px}
+.stitle{font-family:'DM Serif Display',serif;font-size:clamp(28px,3vw,42px);font-weight:400;color:var(--g);line-height:1.15;letter-spacing:-.5px;margin-bottom:16px}
+.stitle em{font-style:italic;color:var(--au)}
+.ssub{font-size:16px;color:var(--mu);max-width:560px;margin-bottom:56px;line-height:1.7}
+
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.atxt p{color:var(--mu);margin-bottom:16px;line-height:1.8}
+.apills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pill{background:var(--gx);color:var(--g);font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid rgba(27,67,50,.15)}
+.avis{background:var(--g);border-radius:16px;padding:40px 32px;color:#fff}
+.avt{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:24px;color:var(--alt)}
+.wi{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.wd{width:8px;height:8px;border-radius:50%;background:var(--alt);margin-top:7px;flex-shrink:0}
+.wi p{font-size:14px;color:rgba(255,255,255,.85);line-height:1.6}
+.wi strong{color:#fff}
+
+.bsec{background:var(--cr);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.bgrid{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start}
+.dscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:28px;scrollbar-width:none}
+.dscroll::-webkit-scrollbar{display:none}
+.dpill{min-width:60px;flex-shrink:0;padding:10px 8px;border-radius:10px;text-align:center;border:1px solid var(--bd);background:#fff;cursor:pointer;transition:all .15s}
+.dpill .dy{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.dpill .dn{font-size:20px;font-weight:500;color:var(--g);margin-top:2px}
+.dpill:hover{border-color:var(--g)}
+.dpill.active{background:var(--g);border-color:var(--g)}
+.dpill.active .dy,.dpill.active .dn{color:#fff}
+.ctabs{display:flex;gap:8px;margin-bottom:20px}
+.ctab{padding:8px 18px;border-radius:8px;border:1px solid var(--bd);background:#fff;font-size:13px;font-weight:500;color:var(--mu);cursor:pointer;transition:all .15s;font-family:inherit}
+.ctab.active{background:var(--g);color:#fff;border-color:var(--g)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+.sbtn{padding:12px 8px;border-radius:8px;border:1px solid #C6E6D2;background:#EDF7EF;color:#1B4332;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;text-align:center;transition:all .15s;line-height:1.3}
+.sbtn .sp{font-size:10px;color:var(--gl);margin-top:2px;font-weight:400}
+.sbtn:hover:not(.full):not(.sel){border-color:var(--g);background:var(--gx)}
+.sbtn.peak{border-color:#E9C87A;background:#FEF8E7;color:#7B4F0A}
+.sbtn.peak .sp{color:var(--au)}
+.sbtn.full{background:#F1F0EB;border-color:#DDD;color:#AAA;cursor:not-allowed}
+.sbtn.sel{background:var(--g);border-color:var(--g);color:#fff}
+.sbtn.sel .sp{color:rgba(255,255,255,.75)}
+.slgd{display:flex;gap:16px;font-size:12px;color:var(--mu);margin-bottom:20px;flex-wrap:wrap}
+.ldot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.bsum{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:28px 24px;position:sticky;top:80px}
+.bsumtitle{font-family:'DM Serif Display',serif;font-size:18px;color:var(--g);margin-bottom:20px}
+.brow{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--mu)}
+.brow:last-of-type{border-bottom:none}
+.btotal{display:flex;justify-content:space-between;font-size:16px;font-weight:500;margin-top:16px;padding-top:16px;border-top:2px solid var(--g);color:var(--g)}
+.bsubmit{width:100%;background:var(--g);color:#fff;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;margin-top:20px;transition:background .2s}
+.bsubmit:hover{background:var(--gm)}
+.bsubmit:disabled{background:#C5C5C0;cursor:not-allowed}
+.pnote{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
+
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcard{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:28px 24px;transition:border-color .2s}
+.fcard:hover{border-color:var(--g)}
+.ficon{width:44px;height:44px;background:var(--gx);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.ftitle{font-size:15px;font-weight:500;color:var(--g);margin-bottom:8px}
+.fdesc{font-size:14px;color:var(--mu);line-height:1.65}
+
+.psec{background:var(--g)}
+.psec .stitle{color:#fff}
+.psec .ssub{color:rgba(255,255,255,.7)}
+.psec .sey{color:var(--alt)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:32px 28px;color:#fff;transition:background .2s}
+.pcard:hover{background:rgba(255,255,255,.11)}
+.pcard.ft{background:#fff;border-color:#fff;color:var(--ink)}
+.pbadge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:16px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9)}
+.pcard.ft .pbadge{background:var(--gx);color:var(--g)}
+.pname{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px}
+.pcard.ft .pname{color:var(--g)}
+.pamt{font-size:36px;font-weight:300;line-height:1.1;margin:16px 0 4px}
+.pcard.ft .pamt{color:var(--g)}
+.pper{font-size:13px;opacity:.65;margin-bottom:24px}
+.pperks{list-style:none;margin-bottom:28px}
+.pperks li{font-size:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:.85;display:flex;align-items:center;gap:8px}
+.pcard.ft .pperks li{border-color:var(--bd);opacity:1;color:var(--mu)}
+.pperks li::before{content:'✓';color:var(--alt);font-weight:500;flex-shrink:0}
+.pcard.ft .pperks li::before{color:var(--g)}
+.pbtn{width:100%;padding:13px;border-radius:9px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;transition:all .2s}
+.pbtn:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.pcard.ft .pbtn{background:var(--g);border-color:var(--g);color:#fff}
+.pcard.ft .pbtn:hover{background:var(--gm)}
+
+.csec{background:var(--ax);border-top:1px solid rgba(183,121,31,.15)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ctxt .stitle{color:var(--au)}
+.ctxt .sey{color:var(--au)}
+.clist{list-style:none;margin-bottom:32px}
+.clist li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(183,121,31,.15);font-size:15px;color:var(--ink)}
+.clist li::before{content:'→';color:var(--au);font-weight:500;margin-top:1px;flex-shrink:0}
+.cbox{background:var(--g);border-radius:16px;padding:40px 36px;color:#fff}
+.cbt{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:8px;color:var(--alt)}
+.cbox p{color:rgba(255,255,255,.8);font-size:15px;margin-bottom:24px;line-height:1.6}
+.cpr{font-size:32px;font-weight:300;margin-bottom:4px}
+.cprs{font-size:13px;opacity:.65;margin-bottom:28px}
+
+.faqgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto}
+.faqitem{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:20px 22px;cursor:pointer;transition:border-color .15s}
+.faqitem:hover{border-color:var(--g)}
+.faqq{font-size:14px;font-weight:500;color:var(--g);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faqq::after{content:'+';font-size:18px;color:var(--gl);flex-shrink:0}
+.faqitem.open .faqq::after{content:'−'}
+.faqa{display:none;font-size:13px;color:var(--mu);margin-top:12px;line-height:1.7}
+.faqitem.open .faqa{display:block}
+
+.locsec{background:var(--cr);border-top:1px solid var(--bd)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.lmap{background:var(--g);border-radius:16px;height:320px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:rgba(255,255,255,.8);font-size:14px}
+.lmap .mpin{font-size:40px;margin-bottom:4px}
+.lmap strong{color:#fff;font-size:16px}
+.ldet{list-style:none}
+.ldet li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.ldet li:last-child{border-bottom:none}
+.llbl{font-weight:500;color:var(--g);min-width:90px}
+.lval{color:var(--mu)}
+
+footer{background:var(--g);padding:56px 48px 32px;color:rgba(255,255,255,.7)}
+.fgr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.fbrand{font-family:'DM Serif Display',serif;font-size:24px;color:#fff;margin-bottom:12px}
+.fbrand em{color:var(--alt);font-style:normal}
+.ftag{font-size:14px;color:rgba(255,255,255,.6);line-height:1.6;max-width:260px}
+footer .fcol h4{font-size:12px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:16px}
+footer .fcol a{display:block;color:rgba(255,255,255,.7);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .2s}
+footer .fcol a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.4);flex-wrap:wrap;gap:12px}
+
+.toast{position:fixed;bottom:32px;right:32px;background:var(--g);color:#fff;padding:14px 22px;border-radius:10px;font-size:14px;font-weight:500;z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;max-width:340px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nlinks{display:none}
+  .hero{grid-template-columns:1fr;padding:60px 24px;min-height:auto}
+  .hvis{display:none}
+  section{padding:64px 24px}
+  .sstrip{grid-template-columns:repeat(2,1fr)}
+  .agrid,.bgrid,.cgrid,.lgrid{grid-template-columns:1fr;gap:32px}
+  .fgrid,.pgrid{grid-template-columns:1fr}
+  .faqgrid{grid-template-columns:1fr}
+  .fgr{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:repeat(3,1fr)}
+  footer{padding:40px 24px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nl" href="#">pickl<em>.</em>eg</a>
+  <ul class="nlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#features">Experience</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#corporate">Corporate</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a class="ncta" href="#book">Book a court</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="htxt">
+    <div class="heyebrow">Opening 2026 &nbsp;·&nbsp; New Cairo, Fifth Settlement</div>
+    <h1>Cairo's first<br><em>premium</em><br>pickleball club</h1>
+    <p class="hsub">Two professional courts, a coaching programme, and a community — built for Cairo's wellness generation. Pick up a paddle. Fall in love in 15 minutes.</p>
+    <div class="hacts">
+      <a class="bp" href="#book">Book a court</a>
+      <a class="bg" href="#about">What is pickleball?</a>
+    </div>
+  </div>
+  <div class="hvis">
+    <div style="position:relative">
+      <div class="crt">
+        <div class="ckt"></div>
+        <div class="ckb"></div>
+        <div class="ccl"></div>
+        <div class="cnet"></div>
+        <div class="clbl">Pickl Egypt &nbsp;·&nbsp; Court 1</div>
+      </div>
+      <div class="cbf">Cairo's first dedicated courts</div>
+    </div>
+  </div>
+</section>
+
+<div class="sstrip">
+  <div class="si"><div class="sn">2</div><div class="sl">IPF-standard courts</div></div>
+  <div class="si"><div class="sn">EGP 250</div><div class="sl">From per hour</div></div>
+  <div class="si"><div class="sn">15 min</div><div class="sl">To learn the basics</div></div>
+  <div class="si"><div class="sn">7am–11pm</div><div class="sl">Daily, year-round</div></div>
+</div>
+
+<section id="about">
+  <div class="agrid">
+    <div class="atxt">
+      <div class="sey">What is pickleball?</div>
+      <h2 class="stitle">The world's fastest-growing sport.<br><em>Now in Cairo.</em></h2>
+      <p>Pickleball fuses tennis, badminton, and table tennis into one fast, social, and surprisingly addictive game. It is played on a compact court with a solid paddle and a lightweight plastic ball — and almost anyone can be rallying within 15 minutes of picking one up.</p>
+      <p>With over 48 million players across 84 countries and a global market valued at USD 2.2 billion in 2024, pickleball is no longer a niche sport. It is a movement — and Cairo is ready to claim its place in it.</p>
+      <p>Egypt already hosted its first major pickleball tournament in El Gouna in January 2025. Pickl Egypt brings the sport home to Cairo with dedicated courts, expert coaching, and a community built around the game from day one.</p>
+      <div class="apills">
+        <span class="pill">Easy to learn</span>
+        <span class="pill">Always doubles</span>
+        <span class="pill">Low joint impact</span>
+        <span class="pill">20–45 min matches</span>
+        <span class="pill">All ages welcome</span>
+        <span class="pill">Highly social</span>
+      </div>
+    </div>
+    <div class="avis">
+      <div class="avt">Why Cairo is ready</div>
+      <div class="wi"><div class="wd"></div><p><strong>Zero competition.</strong> Cairo has no dedicated pickleball courts — Pickl Egypt is the first, defining the sport in this city from scratch.</p></div>
+      <div class="wi"><div class="wd"></div><p><strong>Padel proved it.</strong> Cairenes already pay EGP 350–700/hour for niche racket sports. Pickleball is the natural next chapter.</p></div>
+      <div class="wi"><div class="wd"></div><p><strong>The right crowd.</strong> New Cairo's pilates, matcha, and wellness community is exactly the demographic driving pickleball globally.</p></div>
+      <div class="wi"><div class="wd"></div><p><strong>Built for content.</strong> Photogenic courts, social gameplay, instant shareability — built-in marketing from the very first rally.</p></div>
+      <div class="wi"><div class="wd"></div><p><strong>Egypt is already on the map.</strong> El Gouna 2025 confirmed the demand. Pickl Egypt brings it to the capital.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bsec" id="book">
+  <div class="sey">Court booking</div>
+  <h2 class="stitle" style="margin-bottom:6px">Book a court</h2>
+  <p class="ssub">Pick your date, choose a slot, confirm instantly. Up to 4 players per booking.</p>
+  <div class="bgrid">
+    <div>
+      <div class="dscroll" id="dscroll"></div>
+      <div class="ctabs">
+        <button class="ctab active" onclick="swCourt(0,this)">Court 1 — Forest Green</button>
+        <button class="ctab" onclick="swCourt(1,this)">Court 2 — Forest Green</button>
+      </div>
+      <div class="slgd">
+        <span><span class="ldot" style="background:#EDF7EF;border:1px solid #C6E6D2"></span>Off-peak · EGP 250</span>
+        <span><span class="ldot" style="background:#FEF8E7;border:1px solid #E9C87A"></span>Peak · EGP 400</span>
+        <span><span class="ldot" style="background:#F1F0EB;border:1px solid #DDD"></span>Fully booked</span>
+      </div>
+      <div class="sgrid" id="sgrid"></div>
+      <p style="font-size:12px;color:var(--mu)">Peak hours: weekday evenings 5pm–11pm and all-day weekends. Equipment rental EGP 50/player.</p>
+    </div>
+    <div class="bsum">
+      <div class="bsumtitle">Your booking</div>
+      <div class="brow"><span>Date</span><strong id="sd">—</strong></div>
+      <div class="brow"><span>Court</span><strong id="sc">—</strong></div>
+      <div class="brow"><span>Time</span><strong id="st">—</strong></div>
+      <div class="brow"><span>Duration</span><strong>1 hour</strong></div>
+      <div class="brow"><span>Players</span><strong>Up to 4</strong></div>
+      <div class="btotal"><span>Total</span><span id="sp">—</span></div>
+      <button class="bsubmit" id="bsub" disabled onclick="confirmBook()">Select a slot to continue</button>
+      <p class="pnote">Secure payment via Paymob or Fawry · Instant confirmation</p>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div style="text-align:center;max-width:600px;margin:0 auto 56px">
+    <div class="sey">The Pickl Egypt experience</div>
+    <h2 class="stitle">Everything you need,<br><em>nothing you don't</em></h2>
+  </div>
+  <div class="fgrid">
+    <div class="fcard"><div class="ficon">🎾</div><div class="ftitle">Premium courts</div><div class="fdesc">Two IPF-regulation courts with deep forest green acrylic surfaces, LED lighting at 4,000K, and boutique wood-tone fencing. Designed to be played on — and photographed.</div></div>
+    <div class="fcard"><div class="ficon">🏫</div><div class="ftitle">Coaching &amp; clinics</div><div class="fdesc">Beginner clinics by certified coaches, private one-on-one sessions, and weekly group lessons. You don't need to know anything on your first visit.</div></div>
+    <div class="fcard"><div class="ficon">📱</div><div class="ftitle">Community app</div><div class="fdesc">Book courts, track stats, find a partner, and join the Cairo pickleball community. Early access to tournaments — all from your phone.</div></div>
+    <div class="fcard"><div class="ficon">🏆</div><div class="ftitle">Leagues &amp; tournaments</div><div class="fdesc">Monthly in-house tournaments for all skill levels, seasonal championships, and beginner-only events — always something to play for.</div></div>
+    <div class="fcard"><div class="ficon">🌿</div><div class="ftitle">The vibe</div><div class="fdesc">Cold-pressed juice bar, curated playlists, greenery walls, and courtside seating designed as a proper destination — not just a court.</div></div>
+    <div class="fcard"><div class="ficon">🎒</div><div class="ftitle">Equipment &amp; retail</div><div class="fdesc">Premium paddle and ball rental with every booking. On-site shop stocking Selkirk, Head, and Onix paddles plus Pickl Egypt branded apparel.</div></div>
+  </div>
+</section>
+
+<section class="psec" id="pricing">
+  <div style="text-align:center;max-width:560px;margin:0 auto 56px">
+    <div class="sey">Membership &amp; pricing</div>
+    <h2 class="stitle">Simple, transparent pricing</h2>
+    <p class="ssub">Pay as you go, or join the community with a monthly membership. No hidden fees.</p>
+  </div>
+  <div class="pgrid">
+    <div class="pcard">
+      <span class="pbadge">Casual</span>
+      <div class="pname">Pay as you go</div>
+      <div class="pamt">EGP 250–400</div>
+      <div class="pper">per hour · up to 4 players</div>
+      <ul class="pperks">
+        <li>Off-peak from EGP 250/hr</li>
+        <li>Peak evenings from EGP 400/hr</li>
+        <li>Equipment rental EGP 50/player</li>
+        <li>Early bird (7–10am) EGP 150/hr</li>
+        <li>Book via app or website</li>
+      </ul>
+      <button class="pbtn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book a session</button>
+    </div>
+    <div class="pcard ft">
+      <span class="pbadge">Most popular</span>
+      <div class="pname">Basic membership</div>
+      <div class="pamt">EGP 1,400</div>
+      <div class="pper">per month · cancel anytime</div>
+      <ul class="pperks">
+        <li>8 off-peak court hours</li>
+        <li>2 peak court hours</li>
+        <li>Priority booking 48hrs ahead</li>
+        <li>Community app access</li>
+        <li>10% off equipment retail</li>
+      </ul>
+      <button class="pbtn" onclick="showToast('Membership signup opening soon — join the waitlist via WhatsApp!')">Join basic</button>
+    </div>
+    <div class="pcard">
+      <span class="pbadge">Premium</span>
+      <div class="pname">Premium membership</div>
+      <div class="pamt">EGP 2,200</div>
+      <div class="pper">per month · cancel anytime</div>
+      <ul class="pperks">
+        <li>Unlimited off-peak hours</li>
+        <li>6 peak court hours</li>
+        <li>1 coaching session per month</li>
+        <li>2 guest passes per month</li>
+        <li>Early tournament registration</li>
+      </ul>
+      <button class="pbtn" style="border-color:var(--alt);color:var(--alt)" onclick="showToast('Membership signup opening soon — join the waitlist via WhatsApp!')">Join premium</button>
+    </div>
+  </div>
+</section>
+
+<section class="csec" id="corporate">
+  <div class="cgrid">
+    <div class="ctxt">
+      <div class="sey">Corporate events</div>
+      <h2 class="stitle">Team building that people<br><em>actually enjoy</em></h2>
+      <ul class="clist">
+        <li>Full court exclusivity for 2 hours — 8 to 20 participants</li>
+        <li>All equipment included: paddles, balls, bibs, water</li>
+        <li>Professional photography package available</li>
+        <li>Coaching-led beginner intro — everyone can play from minute one</li>
+        <li>Post-event juice bar and courtside catering options</li>
+        <li>Branded event materials and social media content</li>
+      </ul>
+      <a class="bp" href="https://wa.me/201000000000" target="_blank" style="background:var(--au)">Enquire via WhatsApp</a>
+    </div>
+    <div class="cbox">
+      <div class="cbt">Corporate packages</div>
+      <p>Tailored to your team size, timing, and requirements. Weekday morning slots available at preferred rates.</p>
+      <div class="cpr">EGP 3,500–6,000</div>
+      <div class="cprs">per event · 8–20 participants · 2 hours</div>
+      <button class="bsubmit" onclick="showToast('Our team will be in touch within 24 hours. WhatsApp: +20 100 000 0000')">Request a corporate quote</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div style="text-align:center;max-width:560px;margin:0 auto 56px">
+    <div class="sey">Questions</div>
+    <h2 class="stitle">Everything you need to know<br>before you play</h2>
+  </div>
+  <div class="faqgrid">
+    <div class="faqitem" onclick="this.classList.toggle('open')"><div class="faqq">Do I need to know how to play to book?</div><div class="faqa">Not at all. Most of our players start as beginners. Beginner clinics get you rallying within 15 minutes. You can also book open court time and we will walk you through the basics on arrival.</div></div>
+    <div class="faqitem" onclick="this.classList.toggle('open')"><div class="faqq">What is included in a court booking?</div><div class="faqa">Every booking includes the court for up to 4 players for 1 hour. Equipment rental (paddle and ball per player) is EGP 50 per person extra. Water and cold drinks are available courtside.</div></div>
+    <div class="faqitem" onclick="this.classList.toggle('open')"><div class="faqq">What are peak and off-peak hours?</div><div class="faqa">Off-peak is weekday mornings and afternoons (7am–5pm) at EGP 250/hour. Peak is weekday evenings (5pm–11pm) and all-day weekends at EGP 400/hour. Early bird (7–10am) is EGP 150/hour.</div></div>
+    <div class="faqitem" onclick="this.classList.toggle('open')"><div class="faqq">Can I cancel or reschedule?</div><div class="faqa">Yes. Cancellations or reschedules more than 24 hours before your booking are fully refunded. Changes within 24 hours may incur a EGP 50 admin fee.</div></div>
+    <div class="faqitem" onclick="this.classList.toggle('open')"><div class="faqq">How do I find a partner to play with?</div><div class="faqa">Download the Pickl Egypt app and join our community. We have a partner-finder feature, regular open sessions where solo players are matched, and an active WhatsApp community.</div></div>
+    <div class="faqitem" onclick="this.classList.toggle('open')"><div class="faqq">Is pickleball suitable for all ages and fitness levels?</div><div class="faqa">Pickleball is one of the lowest-impact racket sports — the compact court and lightweight ball significantly reduce joint stress. It is actively played by people from their teens to their 70s. Speak to our coaches if you have specific concerns.</div></div>
+  </div>
+</section>
+
+<section class="locsec" id="location">
+  <div class="lgrid">
+    <div>
+      <div class="sey">Find us</div>
+      <h2 class="stitle">New Cairo,<br><em>Fifth Settlement</em></h2>
+      <p style="color:var(--mu);margin-bottom:32px;line-height:1.7">Pickl Egypt is located in the heart of New Cairo's Fifth Settlement — Egypt's most sport-active, wellness-conscious neighbourhood and home to Cairo's fastest-growing community of active young professionals.</p>
+      <ul class="ldet">
+        <li><span class="llbl">Address</span><span class="lval">Fifth Settlement, New Cairo — confirmed on booking</span></li>
+        <li><span class="llbl">Hours</span><span class="lval">7:00am – 11:00pm daily (midnight on weekends)</span></li>
+        <li><span class="llbl">Parking</span><span class="lval">Free on-site parking for 20+ cars</span></li>
+        <li><span class="llbl">WhatsApp</span><span class="lval">+20 100 000 0000</span></li>
+        <li><span class="llbl">Instagram</span><span class="lval">@picklegypt</span></li>
+      </ul>
+    </div>
+    <div class="lmap">
+      <div class="mpin">📍</div>
+      <strong>Pickl Egypt</strong>
+      <span>Fifth Settlement, New Cairo</span>
+      <span style="font-size:12px;margin-top:8px;opacity:.7">Exact address confirmed on booking</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fgr">
+    <div>
+      <div class="fbrand">pickl<em>.</em>eg</div>
+      <p class="ftag">Cairo's first premium pickleball club. New Cairo, Fifth Settlement. Opening 2026.</p>
+    </div>
+    <div class="fcol"><h4>Play</h4><a href="#book">Book a court</a><a href="#pricing">Membership</a><a href="#features">Coaching</a><a href="#corporate">Corporate events</a></div>
+    <div class="fcol"><h4>Learn</h4><a href="#about">What is pickleball?</a><a href="#faq">FAQ</a><a href="#about">Why Cairo?</a></div>
+    <div class="fcol"><h4>Connect</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp community</a><a href="#">Download the app</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 Pickl Egypt. All rights reserved.</span><span>Cairo's Court · New Cairo · Est. 2026</span></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const COURTS=['Court 1','Court 2'];
+let activeCourt=0,selSlot=null,selDate=null;
+const slots=[
+  [{t:'7:00 am',peak:false,full:true},{t:'8:00 am',peak:false,full:false},{t:'9:00 am',peak:false,full:false},{t:'10:00 am',peak:false,full:false},{t:'11:00 am',peak:false,full:true},{t:'12:00 pm',peak:false,full:false},{t:'1:00 pm',peak:false,full:false},{t:'2:00 pm',peak:false,full:false},{t:'3:00 pm',peak:false,full:false},{t:'4:00 pm',peak:false,full:true},{t:'5:00 pm',peak:true,full:false},{t:'6:00 pm',peak:true,full:false},{t:'7:00 pm',peak:true,full:true},{t:'8:00 pm',peak:true,full:false},{t:'9:00 pm',peak:true,full:false},{t:'10:00 pm',peak:true,full:true}],
+  [{t:'7:00 am',peak:false,full:false},{t:'8:00 am',peak:false,full:true},{t:'9:00 am',peak:false,full:false},{t:'10:00 am',peak:false,full:false},{t:'11:00 am',peak:false,full:false},{t:'12:00 pm',peak:false,full:true},{t:'1:00 pm',peak:false,full:false},{t:'2:00 pm',peak:false,full:true},{t:'3:00 pm',peak:false,full:false},{t:'4:00 pm',peak:false,full:false},{t:'5:00 pm',peak:true,full:false},{t:'6:00 pm',peak:true,full:true},{t:'7:00 pm',peak:true,full:false},{t:'8:00 pm',peak:true,full:false},{t:'9:00 pm',peak:true,full:true},{t:'10:00 pm',peak:true,full:false}]
+];
+const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function buildDates(){
+  const sc=document.getElementById('dscroll');sc.innerHTML='';
+  const today=new Date();
+  for(let i=0;i<14;i++){
+    const d=new Date(today);d.setDate(today.getDate()+i);
+    const p=document.createElement('div');p.className='dpill'+(i===0?' active':'');
+    p.innerHTML=`<div class="dy">${days[d.getDay()]}</div><div class="dn">${d.getDate()}</div>`;
+    p.dataset.label=`${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+    if(i===0)selDate=p.dataset.label;
+    p.onclick=function(){document.querySelectorAll('.dpill').forEach(x=>x.classList.remove('active'));this.classList.add('active');selDate=this.dataset.label;resetSlot();updateSummary()};
+    sc.appendChild(p);
+  }
+}
+
+function buildSlots(){
+  const g=document.getElementById('sgrid');g.innerHTML='';
+  slots[activeCourt].forEach(s=>{
+    const b=document.createElement('button');
+    b.className='sbtn'+(s.peak?' peak':'')+(s.full?' full':'');
+    b.innerHTML=`${s.t}<div class="sp">${s.full?'Full':(s.peak?'EGP 400':'EGP 250')}</div>`;
+    if(!s.full)b.onclick=function(){document.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('sel'));this.classList.add('sel');selSlot={time:s.t,price:s.peak?400:250};updateSummary()};
+    g.appendChild(b);
+  });
+}
+
+function resetSlot(){selSlot=null;document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('sel'))}
+
+function swCourt(idx,btn){activeCourt=idx;document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');resetSlot();buildSlots();updateSummary()}
+
+function updateSummary(){
+  document.getElementById('sd').textContent=selDate||'—';
+  document.getElementById('sc').textContent=COURTS[activeCourt];
+  document.getElementById('st').textContent=selSlot?selSlot.time:'—';
+  document.getElementById('sp').textContent=selSlot?`EGP ${selSlot.price}`:'—';
+  const b=document.getElementById('bsub');
+  if(selSlot){b.disabled=false;b.textContent=`Confirm booking — EGP ${selSlot.price}`}
+  else{b.disabled=true;b.textContent='Select a slot to continue'}
+}
+
+function confirmBook(){
+  if(!selSlot)return;
+  showToast(`Confirmed! ${COURTS[activeCourt]} · ${selDate} · ${selSlot.time} · EGP ${selSlot.price}. Check your email for details.`);
+  document.querySelectorAll('.sbtn.sel').forEach(b=>{b.classList.remove('sel');b.classList.add('full');b.querySelector('.sp').textContent='Full';b.onclick=null});
+  selSlot=null;updateSummary();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4500);
+}
+
+buildDates();buildSlots();updateSummary();
+</script>
+</body>
+</html>
